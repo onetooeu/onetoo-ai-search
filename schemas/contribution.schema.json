@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://onetoo.eu/schemas/contribution.schema.json",
+  "title": "TFWS AI Search Contribution",
+  "type": "object",
+  "required": [
+    "version",
+    "type",
+    "payload",
+    "author",
+    "timestamp",
+    "nonce",
+    "signature"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "seed_add",
+        "seed_remove",
+        "rank_rule",
+        "spam_report",
+        "incident_report",
+        "schema_patch",
+        "quality_signal"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "hashes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "alg",
+              "value"
+            ],
+            "properties": {
+              "alg": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "author": {
+      "type": "object",
+      "required": [
+        "pubkey",
+        "key_id"
+      ],
+      "properties": {
+        "pubkey": {
+          "type": "string",
+          "description": "Public key (minisign or other agreed format)."
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "alg",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "type": "string",
+          "enum": [
+            "minisign",
+            "sigstore",
+            "ed25519"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "description": "Signature over canonicalized contribution JSON (see docs)."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

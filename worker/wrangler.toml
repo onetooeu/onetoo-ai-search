@@ -1,0 +1,16 @@
+name = "onetoo-ai-search"
+main = "src/worker.ts"
+compatibility_date = "2026-01-06"
+
+# Bindings (configure for production)
+# [[kv_namespaces]]
+# binding = "PENDING_KV"
+# id = "xxxx"
+#
+# [[r2_buckets]]
+# binding = "ARTIFACTS_R2"
+# bucket_name = "onetoo-ai-search-artifacts"
+
+[vars]
+LANE_DEFAULT = "stable"
+MAX_LIMIT = "20"

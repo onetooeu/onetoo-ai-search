@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://onetoo.eu/schemas/accepted-set.schema.json",
+  "title": "AI Search Accepted Set",
+  "type": "object",
+  "required": [
+    "version",
+    "generated_at",
+    "accepted",
+    "maintainer",
+    "signature",
+    "merkle_root"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Contribution IDs (sha256 of canonical contribution JSON)"
+      }
+    },
+    "maintainer": {
+      "type": "object",
+      "required": [
+        "pubkey",
+        "key_id"
+      ],
+      "properties": {
+        "pubkey": {
+          "type": "string"
+        },
+        "key_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "merkle_root": {
+      "type": "string",
+      "description": "Merkle root over accepted list entries"
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "alg",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
